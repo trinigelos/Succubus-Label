@@ -2,7 +2,7 @@
 
 Tienda online de **Succubus Label** (@succubus.label_17.10): *The black label of lingerie*.
 
-> **Estado: punto de partida.** Este repositorio contiene todavía **solo los diseños y la especificación**. La web se construye con Claude Code siguiendo `CLAUDE.md`.
+> **Estado: punto de partida.** Este repositorio contiene todavía **solo los diseños y la especificación**. La web se construye con Claude Code siguiendo `CLAUDE.md`..
 
 ## Qué hay aquí
 
