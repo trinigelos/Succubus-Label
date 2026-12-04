@@ -1,0 +1,250 @@
+// Registry of every piece of text/photo on the public pages that the
+// admin panel lets you edit (app/admin/(panel)/contenuti). Each field's
+// `default` is exactly what's hardcoded in the page today, so a brand-new
+// site (nothing edited yet) looks identical to before this existed.
+//
+// Brand wordmarks ("SUCCUBUS", "Black is / A CHOICE"...) and a couple of
+// sections with inline links are left out on purpose — see CAMBIOS
+// follow-up notes in the admin page itself.
+
+export type ContentFieldType = "text" | "textarea" | "image";
+
+export interface ContentField {
+  key: string;
+  label: string;
+  type: ContentFieldType;
+  default: string;
+}
+
+export interface ContentSection {
+  title: string;
+  fields: ContentField[];
+}
+
+export interface ContentPageSchema {
+  slug: string;
+  title: string;
+  sections: ContentSection[];
+}
+
+export const CONTENT_PAGES: ContentPageSchema[] = [
+  {
+    slug: "home",
+    title: "Home",
+    sections: [
+      {
+        title: "Copertina",
+        fields: [
+          { key: "home.hero_claim", label: "Frase sotto il logo", type: "text", default: "The black label of lingerie" },
+          { key: "home.hero_image_1", label: "Foto 1", type: "image", default: "/img/casa.jpg" },
+          { key: "home.hero_image_2", label: "Foto 2", type: "image", default: "/img/graffiti.jpg" },
+          { key: "home.hero_image_3", label: "Foto 3", type: "image", default: "/img/tramonto.jpg" },
+        ],
+      },
+      {
+        title: "Manifesto",
+        fields: [
+          { key: "home.manifesto_text", label: "Testo", type: "textarea", default: "Intimates & noir aesthetics. Ogni pezzo è nero, sempre — e lo indosso prima io." },
+        ],
+      },
+      {
+        title: "Day to day",
+        fields: [
+          { key: "home.daytoday_kicker", label: "Etichetta piccola", type: "text", default: "Nuova linea · in arrivo" },
+          { key: "home.daytoday_copy", label: "Testo", type: "textarea", default: "Lo stesso nero, fuori casa. Capi per tutti i giorni, pensati per essere portati con la stessa attitudine." },
+          { key: "home.daytoday_image_1", label: "Foto 1", type: "image", default: "/img/tee.jpg" },
+          { key: "home.daytoday_image_2", label: "Foto 2", type: "image", default: "/img/onlyblack.jpg" },
+          { key: "home.daytoday_image_3", label: "Foto 3", type: "image", default: "/img/serious.jpg" },
+        ],
+      },
+      {
+        title: "Chi sono",
+        fields: [
+          { key: "home.chi_kicker", label: "Etichetta piccola", type: "text", default: "Chi sono" },
+          { key: "home.chi_quote", label: "Citazione", type: "textarea", default: "“Kinda chic — il modo in cui sto creando qualcosa nell'ombra.”" },
+          { key: "home.chi_copy", label: "Testo", type: "textarea", default: "La mia storia arriva presto qui: chi sono, come è nata Succubus il 17.10, come scelgo e preparo ogni pezzo." },
+          { key: "home.chi_image", label: "Foto", type: "image", default: "/img/candele.jpg" },
+        ],
+      },
+      {
+        title: "Dettagli — riquadro 1",
+        fields: [
+          { key: "home.detail1_title", label: "Titolo", type: "text", default: "Spedizione sempre Express" },
+          { key: "home.detail1_copy", label: "Testo", type: "text", default: "Ogni ordine parte impacchettato a mano." },
+          { key: "home.detail1_image", label: "Foto", type: "image", default: "/img/gatto.jpg" },
+        ],
+      },
+      {
+        title: "Dettagli — riquadro 2",
+        fields: [
+          { key: "home.detail2_title", label: "Titolo", type: "text", default: "Le ragazze Succubus" },
+          { key: "home.detail2_copy", label: "Testo", type: "text", default: "Le clienti che indossano i pezzi, con il loro permesso." },
+          { key: "home.detail2_image", label: "Foto", type: "image", default: "/img/polsino.jpg" },
+        ],
+      },
+      {
+        title: "Dettagli — riquadro 3",
+        fields: [
+          { key: "home.detail3_title", label: "Titolo", type: "text", default: "Anche su Vinted" },
+          { key: "home.detail3_copy", label: "Testo", type: "text", default: "Per spedizioni convenienti in tutta Europa." },
+          { key: "home.detail3_image", label: "Foto", type: "image", default: "/img/ciliegie.jpg" },
+        ],
+      },
+      {
+        title: "Instagram",
+        fields: [
+          { key: "home.instagram_handle", label: "Nome utente mostrato", type: "text", default: "@succubus.label_17.10" },
+          { key: "home.instagram_url", label: "Link a Instagram", type: "text", default: "https://www.instagram.com/succubus.label_17.10/" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "footer",
+    title: "Footer (in fondo a tutte le pagine)",
+    sections: [
+      {
+        title: "Contatti",
+        fields: [
+          { key: "footer.contact_email", label: "Email di contatto", type: "text", default: "[email]" },
+          { key: "footer.vinted_label", label: "Vinted (testo mostrato)", type: "text", default: "[Vinted]" },
+          { key: "footer.instagram_url", label: "Link a Instagram", type: "text", default: "https://www.instagram.com/succubus.label_17.10/" },
+          { key: "footer.legal_line", label: "Riga dati legali (ragione sociale · P.IVA · indirizzo)", type: "text", default: "[Ragione sociale] · P.IVA [in attesa] · [indirizzo]" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "spedizioni-resi",
+    title: "Spedizioni e resi",
+    sections: [
+      {
+        title: "Spedizioni",
+        fields: [
+          { key: "spedizioni_resi.shipping_text", label: "Testo", type: "textarea", default: "Ogni ordine parte impacchettato a mano, in un imballo neutro: senza logo né descrizione del contenuto all'esterno. Spediamo sempre in Express, sia in Italia che in Europa. A Reggio Emilia, per alcuni CAP, è disponibile anche la consegna a mano: giorno e luogo si accordano su WhatsApp." },
+          { key: "spedizioni_resi.shipping_note", label: "Nota (es. costi in attesa)", type: "textarea", default: "Corriere, costi esatti e soglia di spedizione gratuita — in attesa dei dati definitivi." },
+        ],
+      },
+      {
+        title: "Imballo discreto",
+        fields: [
+          { key: "spedizioni_resi.packaging_text", label: "Testo", type: "textarea", default: "Al checkout puoi lasciare attiva la casella “Imballo discreto”, selezionata di default: il pacco non riporta il nome del negozio né il contenuto." },
+        ],
+      },
+      {
+        title: "Diritto di recesso",
+        fields: [
+          { key: "spedizioni_resi.recesso_text", label: "Testo", type: "textarea", default: "Hai 14 giorni dalla consegna per restituire il prodotto. Per motivi di igiene, i capi di lingerie possono essere restituiti solo se il sigillo o l'etichetta igienica sono ancora intatti e non rimossi." },
+        ],
+      },
+      {
+        title: "Come restituire un ordine",
+        fields: [
+          { key: "spedizioni_resi.come_restituire_text", label: "Testo", type: "textarea", default: "Procedura e indirizzo di reso — in attesa della politica di resi definitiva." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "termini",
+    title: "Termini e condizioni",
+    sections: [
+      {
+        title: "Il venditore",
+        fields: [
+          { key: "termini.venditore_text", label: "Testo", type: "textarea", default: "Ragione sociale, P.IVA e indirizzo del venditore — in attesa." },
+        ],
+      },
+      {
+        title: "Prezzi e pagamento",
+        fields: [
+          { key: "termini.pagamento_text", label: "Testo", type: "textarea", default: "I prezzi sono indicati in euro e comprendono l'IVA. Confermiamo l'ordine e il pagamento via WhatsApp; l'ordine viene preparato solo dopo la ricezione dell'importo." },
+        ],
+      },
+      {
+        title: "Legge applicabile",
+        fields: [
+          { key: "termini.legge_text", label: "Testo", type: "textarea", default: "Legge applicabile e foro competente — in attesa di validazione legale." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "privacy",
+    title: "Privacy",
+    sections: [
+      {
+        title: "Titolare del trattamento",
+        fields: [
+          { key: "privacy.titolare_text", label: "Testo", type: "textarea", default: "Ragione sociale, indirizzo e contatti del titolare — in attesa." },
+        ],
+      },
+      {
+        title: "Dati raccolti",
+        fields: [
+          { key: "privacy.dati_text", label: "Testo", type: "textarea", default: "Dati di contatto e di spedizione forniti al checkout, dati dell'account del pannello amministrativo e dati tecnici di navigazione." },
+        ],
+      },
+      {
+        title: "Finalità e base giuridica",
+        fields: [
+          { key: "privacy.finalita_text", label: "Testo", type: "textarea", default: "Finalità del trattamento (evasione ordini, assistenza, newsletter) e relativa base giuridica — in attesa di validazione legale." },
+        ],
+      },
+      {
+        title: "Diritti dell'interessata",
+        fields: [
+          { key: "privacy.diritti_text", label: "Testo", type: "textarea", default: "Diritti di accesso, rettifica, cancellazione e contatto del DPO — in attesa." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cookie",
+    title: "Cookie",
+    sections: [
+      {
+        title: "Cookie tecnici",
+        fields: [
+          { key: "cookie.tecnici_text", label: "Testo", type: "textarea", default: "Usati per far funzionare il sito e il carrello: sempre attivi, non richiedono consenso." },
+        ],
+      },
+      {
+        title: "Cookie di analisi e marketing",
+        fields: [
+          { key: "cookie.analytics_text", label: "Testo", type: "textarea", default: "Vengono caricati solo dopo il tuo consenso esplicito, tramite il banner mostrato alla prima visita. Puoi cambiare scelta in qualsiasi momento." },
+        ],
+      },
+      {
+        title: "Elenco dei cookie",
+        fields: [
+          { key: "cookie.elenco_text", label: "Testo", type: "textarea", default: "Elenco dettagliato di cookie, finalità e durata — in attesa dell'attivazione degli strumenti di analisi." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "guida-taglie",
+    title: "Guida alle taglie",
+    sections: [
+      {
+        title: "Tabella delle misure",
+        fields: [
+          { key: "guida_taglie.tabella_text", label: "Testo", type: "textarea", default: "Tabella con le misure in centimetri per ogni taglia — in attesa dei dati definitivi." },
+        ],
+      },
+      {
+        title: "Come misurarsi",
+        fields: [
+          { key: "guida_taglie.misurarsi_text", label: "Testo", type: "textarea", default: "Seno: misura il punto più prominente del seno, con il reggiseno indosso. Vita: misura il punto più stretto, di solito sopra l'ombelico. Fianchi: misura il punto più largo." },
+        ],
+      },
+      {
+        title: "Serve ancora aiuto?",
+        fields: [
+          { key: "guida_taglie.aiuto_text", label: "Testo", type: "textarea", default: "Scrivi a [email] con la tua taglia abituale: ti rispondo io." },
+        ],
+      },
+    ],
+  },
+];

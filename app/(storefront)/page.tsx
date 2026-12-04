@@ -3,6 +3,7 @@
 import { ProductTile } from "@/components/shop/ProductTile";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { getFeaturedProducts } from "@/lib/data/products";
+import { resolveContentImage, useSiteContent } from "@/lib/data/content";
 import { withBasePath } from "@/lib/base-path";
 import type { Product } from "@/lib/types";
 import Image from "next/image";
@@ -21,6 +22,7 @@ const INSTAGRAM_PHOTOS = [
 
 export default function Home() {
   const [featured, setFeatured] = useState<Product[]>([]);
+  const content = useSiteContent();
 
   useEffect(() => {
     getFeaturedProducts(4)
@@ -36,25 +38,25 @@ export default function Home() {
         <div className={styles.heroTitle}>
           <h1>SUCCUBUS</h1>
           <span className={styles.heroSub}>LABEL</span>
-          <p className={styles.heroClaim}>The black label of lingerie</p>
+          <p className={styles.heroClaim}>{content["home.hero_claim"]}</p>
         </div>
         <div className={styles.heroImages}>
           <Image
-            src={withBasePath("/img/casa.jpg")}
+            src={resolveContentImage(content["home.hero_image_1"])}
             alt="Lingerie nera in una casa abbandonata"
             width={800}
             height={1000}
             priority
           />
           <Image
-            src={withBasePath("/img/graffiti.jpg")}
+            src={resolveContentImage(content["home.hero_image_2"])}
             alt="Set in rete nera con collare, luce viola"
             width={800}
             height={1000}
             priority
           />
           <Image
-            src={withBasePath("/img/tramonto.jpg")}
+            src={resolveContentImage(content["home.hero_image_3"])}
             alt="Reggiseno nero al tramonto"
             width={800}
             height={1000}
@@ -76,10 +78,7 @@ export default function Home() {
           <span>Black is</span>
           <span className={styles.manifestoImpact}>A CHOICE</span>
         </p>
-        <p className={styles.manifestoText}>
-          Intimates &amp; noir aesthetics. Ogni pezzo è nero, sempre — e lo
-          indosso prima io.
-        </p>
+        <p className={styles.manifestoText}>{content["home.manifesto_text"]}</p>
       </section>
 
       {featured.length > 0 ? (
@@ -104,15 +103,12 @@ export default function Home() {
       <section id="daytoday" className={styles.daytoday}>
         <div className={styles.daytodayInner}>
           <div className={styles.daytodayText}>
-            <span className={styles.daytodayKicker}>Nuova linea · in arrivo</span>
+            <span className={styles.daytodayKicker}>{content["home.daytoday_kicker"]}</span>
             <h2 className={styles.daytodayHeading}>
               <span>Day to day.</span>
               <span className={styles.daytodayImpact}>ONLY BLACK</span>
             </h2>
-            <p className={styles.daytodayCopy}>
-              Lo stesso nero, fuori casa. Capi per tutti i giorni, pensati per
-              essere portati con la stessa attitudine.
-            </p>
+            <p className={styles.daytodayCopy}>{content["home.daytoday_copy"]}</p>
             <WaitlistForm
               list="day-to-day"
               label="La tua email"
@@ -122,19 +118,19 @@ export default function Home() {
           </div>
           <div className={styles.daytodayImages}>
             <Image
-              src={withBasePath("/img/tee.jpg")}
+              src={resolveContentImage(content["home.daytoday_image_1"])}
               alt="Lei con una t-shirt nera oversize Succubus"
               width={400}
               height={533}
             />
             <Image
-              src={withBasePath("/img/onlyblack.jpg")}
+              src={resolveContentImage(content["home.daytoday_image_2"])}
               alt="Selfie allo specchio, tutta in nero"
               width={400}
               height={533}
             />
             <Image
-              src={withBasePath("/img/serious.jpg")}
+              src={resolveContentImage(content["home.daytoday_image_3"])}
               alt="Selfie allo specchio con abito nero corto"
               width={400}
               height={533}
@@ -146,26 +142,20 @@ export default function Home() {
       <section id="chi" className={styles.chi}>
         <div className={styles.chiInner}>
           <Image
-            src={withBasePath("/img/candele.jpg")}
+            src={resolveContentImage(content["home.chi_image"])}
             alt="Di spalle, maglione nero e candele accese"
             width={520}
             height={650}
             className={styles.chiImage}
           />
           <div className={styles.chiText}>
-            <span className={styles.chiKicker}>Chi sono</span>
+            <span className={styles.chiKicker}>{content["home.chi_kicker"]}</span>
             <h2 className={styles.chiHeading}>
               <span>Nessuno lo vede.</span>
               <span className={styles.chiImpact}>IO SÌ.</span>
             </h2>
-            <p className={styles.chiQuote}>
-              &ldquo;Kinda chic — il modo in cui sto creando qualcosa
-              nell&apos;ombra.&rdquo;
-            </p>
-            <p className={styles.chiCopy}>
-              La mia storia arriva presto qui: chi sono, come è nata Succubus
-              il 17.10, come scelgo e preparo ogni pezzo.
-            </p>
+            <p className={styles.chiQuote}>{content["home.chi_quote"]}</p>
+            <p className={styles.chiCopy}>{content["home.chi_copy"]}</p>
           </div>
         </div>
       </section>
@@ -173,49 +163,41 @@ export default function Home() {
       <section className={styles.details}>
         <div className={styles.detailCard}>
           <Image
-            src={withBasePath("/img/gatto.jpg")}
+            src={resolveContentImage(content["home.detail1_image"])}
             alt="Gatto nero accanto al cartellino Succubus"
             width={400}
             height={400}
           />
-          <span className={styles.detailTitle}>Spedizione sempre Express</span>
-          <span className={styles.detailCopy}>
-            Ogni ordine parte impacchettato a mano.
-          </span>
+          <span className={styles.detailTitle}>{content["home.detail1_title"]}</span>
+          <span className={styles.detailCopy}>{content["home.detail1_copy"]}</span>
         </div>
         <div className={styles.detailCard}>
           <Image
-            src={withBasePath("/img/polsino.jpg")}
+            src={resolveContentImage(content["home.detail2_image"])}
             alt="Polsino in pelle nera"
             width={400}
             height={400}
           />
-          <span className={styles.detailTitle}>Le ragazze Succubus</span>
-          <span className={styles.detailCopy}>
-            Le clienti che indossano i pezzi, con il loro permesso.
-          </span>
+          <span className={styles.detailTitle}>{content["home.detail2_title"]}</span>
+          <span className={styles.detailCopy}>{content["home.detail2_copy"]}</span>
         </div>
         <div className={styles.detailCard}>
           <Image
-            src={withBasePath("/img/ciliegie.jpg")}
+            src={resolveContentImage(content["home.detail3_image"])}
             alt="Ombra di una mano con ciliegie su un muro arancione"
             width={400}
             height={400}
           />
-          <span className={styles.detailTitle}>Anche su Vinted</span>
-          <span className={styles.detailCopy}>
-            Per spedizioni convenienti in tutta Europa.
-          </span>
+          <span className={styles.detailTitle}>{content["home.detail3_title"]}</span>
+          <span className={styles.detailCopy}>{content["home.detail3_copy"]}</span>
         </div>
       </section>
 
       <section className={styles.instagram}>
         <div className={styles.instagramInner}>
           <div className={styles.instagramHeading}>
-            <h2>@succubus.label_17.10</h2>
-            <a href="https://www.instagram.com/succubus.label_17.10/">
-              Seguimi su Instagram →
-            </a>
+            <h2>{content["home.instagram_handle"]}</h2>
+            <a href={content["home.instagram_url"]}>Seguimi su Instagram →</a>
           </div>
           <div className={styles.instagramGrid}>
             {INSTAGRAM_PHOTOS.map((photo) => (

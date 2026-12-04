@@ -3,6 +3,7 @@
 import { CategorySelect } from "@/app/admin/(panel)/CategorySelect";
 import formStyles from "@/app/admin/(panel)/ProductForm.module.css";
 import {
+  addCareTag,
   deleteOrArchiveProduct,
   deleteProductImage,
   reorderProductImages,
@@ -11,7 +12,6 @@ import {
   updateProduct,
   uploadProductImages,
 } from "@/lib/data/admin-mutations";
-import { CARE_TAGS } from "@/lib/care-tags";
 import { imageUrl, productLabel } from "@/lib/data/product-helpers";
 import { formatCents } from "@/lib/format";
 import type { Category, Product, ProductImage } from "@/lib/types";
@@ -37,11 +37,13 @@ export function ProductEditForm({
   initialCategories,
   otherProducts,
   initialRelatedIds,
+  initialCareTagsCatalog,
 }: {
   product: Product;
   initialCategories: Category[];
   otherProducts: Product[];
   initialRelatedIds: string[];
+  initialCareTagsCatalog: string[];
 }) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -59,6 +61,9 @@ export function ProductEditForm({
   const [materials, setMaterials] = useState(product.materials ?? "");
   const [careTags, setCareTags] = useState<string[]>(product.care_tags ?? []);
   const [careNote, setCareNote] = useState(product.care_note ?? "");
+  const [careTagsCatalog, setCareTagsCatalog] = useState<string[]>(initialCareTagsCatalog);
+  const [newCareTag, setNewCareTag] = useState("");
+  const [addingCareTag, setAddingCareTag] = useState(false);
   const [isOutlet, setIsOutlet] = useState(product.is_outlet ?? false);
   const [collection, setCollection] = useState(product.collection ?? "");
   const [relatedIds, setRelatedIds] = useState<string[]>(initialRelatedIds);
@@ -67,6 +72,23 @@ export function ProductEditForm({
     setCareTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
+  }
+
+  async function addNewCareTag() {
+    const trimmed = newCareTag.trim();
+    if (!trimmed) return;
+    setAddingCareTag(true);
+    setError(null);
+    try {
+      const updatedCatalog = await addCareTag(trimmed);
+      setCareTagsCatalog(updatedCatalog);
+      setCareTags((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+      setNewCareTag("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Non sono riuscito ad aggiungere l'etichetta.");
+    } finally {
+      setAddingCareTag(false);
+    }
   }
 
   const hasUnica = product.variants.some((v) => v.size === "Unica");
@@ -516,7 +538,7 @@ export function ProductEditForm({
             <div className={formStyles.field}>
               <label>Istruzioni di lavaggio</label>
               <div className={formStyles.lookGrid}>
-                {CARE_TAGS.map((tag) => (
+                {careTagsCatalog.map((tag) => (
                   <label key={tag} className={formStyles.lookOption}>
                     <input
                       type="checkbox"
@@ -527,6 +549,31 @@ export function ProductEditForm({
                   </label>
                 ))}
               </div>
+              <div className={formStyles.addTagRow}>
+                <input
+                  type="text"
+                  placeholder="Nuova etichetta, es. Non centrifugare"
+                  value={newCareTag}
+                  onChange={(e) => setNewCareTag(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addNewCareTag();
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className={formStyles.draftBtn}
+                  disabled={addingCareTag || !newCareTag.trim()}
+                  onClick={addNewCareTag}
+                >
+                  {addingCareTag ? "…" : "+ Aggiungi"}
+                </button>
+              </div>
+              <p className={formStyles.hint}>
+                Le nuove etichette restano disponibili anche per gli altri prodotti.
+              </p>
             </div>
             <div className={formStyles.field}>
               <label htmlFor="cura-nota">Nota di cura (facoltativa)</label>

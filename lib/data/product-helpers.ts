@@ -25,8 +25,8 @@ export function productCover(product: Product) {
   return cover ?? null;
 }
 
-export function imageUrl(path: string) {
+export function imageUrl(path: string, bucket: string = "products") {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!base) return "";
-  return `${base}/storage/v1/object/public/products/${path}`;
+  return `${base}/storage/v1/object/public/${bucket}/${path}`;
 }

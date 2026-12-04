@@ -6,6 +6,8 @@ import {
   getAdminProducts,
   getRelatedProductIds,
 } from "@/lib/data/admin";
+import { CARE_TAGS } from "@/lib/care-tags";
+import { getSettings } from "@/lib/data/products";
 import type { Category, Product } from "@/lib/types";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -20,23 +22,29 @@ export function EditProductContent() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [otherProducts, setOtherProducts] = useState<Product[]>([]);
   const [relatedIds, setRelatedIds] = useState<string[]>([]);
+  const [careTagsCatalog, setCareTagsCatalog] = useState<string[]>([...CARE_TAGS]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       if (!id) return;
-      const [p, cats, allProducts, related] = await Promise.all([
+      const [p, cats, allProducts, related, settings] = await Promise.all([
         getAdminProductById(id),
         getAdminCategories(),
         getAdminProducts("tutti"),
         getRelatedProductIds(id),
+        getSettings(),
       ]);
       if (cancelled) return;
       setProduct(p);
       setCategories(cats);
       setOtherProducts(allProducts.filter((item) => item.id !== id));
       setRelatedIds(related);
+      const catalog = settings.care_tags_catalog;
+      if (Array.isArray(catalog) && catalog.length > 0) {
+        setCareTagsCatalog(catalog as string[]);
+      }
     })().finally(() => {
       if (!cancelled) setLoaded(true);
     });
@@ -62,6 +70,7 @@ export function EditProductContent() {
       initialCategories={categories}
       otherProducts={otherProducts}
       initialRelatedIds={relatedIds}
+      initialCareTagsCatalog={careTagsCatalog}
     />
   );
 }

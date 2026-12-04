@@ -7,6 +7,7 @@ import styles from "./layout.module.css";
 const LINKS = [
   { href: "/admin", label: "Prodotti" },
   { href: "/admin/ordini", label: "Ordini" },
+  { href: "/admin/contenuti", label: "Contenuti" },
 ];
 
 export function AdminNav({ ordersBadge }: { ordersBadge: number }) {

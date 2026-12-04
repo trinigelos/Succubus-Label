@@ -246,6 +246,30 @@ export async function setRelatedProducts(
   }
 }
 
+/** Adds a tag to the shared care-instructions catalog (settings.care_tags_catalog), if it's not there yet. */
+export async function addCareTag(tag: string): Promise<string[]> {
+  const trimmed = tag.trim();
+  if (!trimmed) throw new Error("L'etichetta non può essere vuota.");
+  const supabase = createClient();
+
+  const { data: row } = await supabase
+    .from("settings")
+    .select("value")
+    .eq("key", "care_tags_catalog")
+    .maybeSingle();
+  const current: string[] = Array.isArray(row?.value) ? row.value : [];
+  if (current.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
+    return current;
+  }
+
+  const next = [...current, trimmed];
+  const { error } = await supabase
+    .from("settings")
+    .upsert({ key: "care_tags_catalog", value: next }, { onConflict: "key" });
+  if (error) throw new Error(error.message);
+  return next;
+}
+
 export async function createCategory(
   name: string,
   line: "lingerie" | "day-to-day"

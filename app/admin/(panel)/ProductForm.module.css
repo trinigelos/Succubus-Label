@@ -348,6 +348,28 @@
   cursor: pointer;
 }
 
+.addTagRow {
+  display: flex;
+  gap: 8px;
+}
+
+.addTagRow input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.addTagRow button {
+  height: 44px;
+  white-space: nowrap;
+}
+
 .deleteBtn {
   align-self: flex-start;
   background: transparent;

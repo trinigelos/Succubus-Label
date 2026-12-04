@@ -1,7 +1,12 @@
+"use client";
+
+import { useSiteContent } from "@/lib/data/content";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
 export function Footer() {
+  const content = useSiteContent();
+
   return (
     <footer id="contatti" className={styles.footer}>
       <div className={styles.inner}>
@@ -27,19 +32,15 @@ export function Footer() {
           </div>
           <div className={styles.col}>
             <span className={styles.colTitle}>Contatti</span>
-            <span>[email]</span>
-            <a href="https://www.instagram.com/succubus.label_17.10/">
-              Instagram
-            </a>
-            <span>[Vinted]</span>
+            <span>{content["footer.contact_email"]}</span>
+            <a href={content["footer.instagram_url"]}>Instagram</a>
+            <span>{content["footer.vinted_label"]}</span>
           </div>
         </div>
         <p className={styles.legal}>
           © 2026 Succubus Label — The black label of lingerie
         </p>
-        <p className={styles.legalLine}>
-          [Ragione sociale] · P.IVA [in attesa] · [indirizzo]
-        </p>
+        <p className={styles.legalLine}>{content["footer.legal_line"]}</p>
       </div>
     </footer>
   );
