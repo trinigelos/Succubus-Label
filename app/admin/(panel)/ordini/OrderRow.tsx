@@ -189,7 +189,8 @@ export function OrderRow({
                   {saving ? "…" : "Segna come spedito"}
                 </button>
                 <span className={styles.note}>
-                  La cliente riceve un&apos;email con il link di tracking.
+                  Il numero e il link restano salvati sull&apos;ordine. L&apos;invio
+                  dell&apos;email alla cliente è disattivato per ora.
                 </span>
               </>
             ) : null}

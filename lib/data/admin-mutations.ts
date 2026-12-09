@@ -318,13 +318,8 @@ export async function markOrderShipped(
     .eq("status", "paid");
   if (error) throw new Error(error.message);
 
-  const { error: fnError } = await supabase.functions.invoke(
-    "send-shipped-email",
-    { body: { orderId } }
-  );
-  if (fnError) {
-    throw new Error(
-      "Ordine segnato come spedito, ma l'invio dell'email è fallito."
-    );
-  }
+  // L'invio dell'email di tracking (send-shipped-email) è disattivato
+  // temporaneamente: Resend è ancora in modalità sandbox e può mandare
+  // solo al mittente verificato, non alle clienti vere. Il numero e il
+  // link di tracking restano comunque salvati sull'ordine qui sopra.
 }
