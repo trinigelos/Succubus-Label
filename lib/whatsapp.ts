@@ -31,7 +31,7 @@ export type WhatsAppOrderDetails = {
   shippingMethod: string;
   paymentMethod: string;
   items: { name: string; size: string; qty: number }[];
-  adminLink: string;
+  orderLink: string;
 };
 
 /** Detailed message a customer sends to confirm a WhatsApp-payment order, with everything the admin needs. */
@@ -62,7 +62,7 @@ export function orderWhatsAppMessage(details: WhatsAppOrderDetails): string {
     `Pagamento: ${PAYMENT_LABELS[details.paymentMethod] ?? details.paymentMethod}`,
     `Totale: ${formatCents(details.totalCents)}`,
     "",
-    `Vedi l'ordine nel pannello: ${details.adminLink}`,
+    `Vedi l'ordine: ${details.orderLink}`,
     "",
     "Mi mandi il link per pagare?",
   ]

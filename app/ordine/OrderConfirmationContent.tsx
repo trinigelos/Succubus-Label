@@ -3,7 +3,6 @@
 import { CopyButton } from "@/components/CopyButton";
 import { getOrderForConfirmation, type ConfirmationOrder } from "@/lib/data/orders";
 import { formatCents } from "@/lib/format";
-import { withBasePath } from "@/lib/base-path";
 import { buildWhatsAppLink, orderWhatsAppMessage } from "@/lib/whatsapp";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -159,9 +158,7 @@ export function OrderConfirmationContent() {
                       size: item.size,
                       qty: item.qty,
                     })),
-                    adminLink: `${window.location.origin}${withBasePath(
-                      `/admin/ordini?numero=${order.number}`
-                    )}`,
+                    orderLink: `${window.location.origin}${window.location.pathname}${window.location.search}`,
                   })
                 )}
                 className={styles.copyBtn}
