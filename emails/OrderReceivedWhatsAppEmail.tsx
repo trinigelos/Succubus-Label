@@ -1,30 +1,25 @@
 import { formatCents } from "@/lib/format";
-import { buildWhatsAppLink, orderWhatsAppMessage } from "@/lib/whatsapp";
+import { buildWhatsAppLink, orderWhatsAppMessage, type WhatsAppOrderDetails } from "@/lib/whatsapp";
 import { Button, Text } from "@react-email/components";
 import { EmailLayout } from "./EmailLayout";
 
 export function OrderReceivedWhatsAppEmail({
-  orderNumber,
-  totalCents,
   whatsappNumber,
+  details,
 }: {
-  orderNumber: number;
-  totalCents: number;
   whatsappNumber: string;
+  details: WhatsAppOrderDetails;
 }) {
-  const waLink = buildWhatsAppLink(
-    whatsappNumber,
-    orderWhatsAppMessage(orderNumber, totalCents)
-  );
+  const waLink = buildWhatsAppLink(whatsappNumber, orderWhatsAppMessage(details));
 
   return (
-    <EmailLayout previewText={`Ordine #${orderNumber} ricevuto — continua su WhatsApp`}>
+    <EmailLayout previewText={`Ordine #${details.orderNumber} ricevuto — continua su WhatsApp`}>
       <Text style={{ fontSize: 20, margin: "0 0 20px" }}>
-        Ordine #{orderNumber} ricevuto.
+        Ordine #{details.orderNumber} ricevuto.
       </Text>
       <Text>
         Le taglie sono riservate. Scrivici su WhatsApp per ricevere il link
-        per pagare {formatCents(totalCents)}.
+        per pagare {formatCents(details.totalCents)}.
       </Text>
       <Button
         href={waLink}

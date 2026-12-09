@@ -3,6 +3,7 @@
 import { CopyButton } from "@/components/CopyButton";
 import { getOrderForConfirmation, type ConfirmationOrder } from "@/lib/data/orders";
 import { formatCents } from "@/lib/format";
+import { withBasePath } from "@/lib/base-path";
 import { buildWhatsAppLink, orderWhatsAppMessage } from "@/lib/whatsapp";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -145,7 +146,23 @@ export function OrderConfirmationContent() {
               <a
                 href={buildWhatsAppLink(
                   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-                  orderWhatsAppMessage(order.number, order.totalCents)
+                  orderWhatsAppMessage({
+                    orderNumber: order.number,
+                    totalCents: order.totalCents,
+                    customerName: order.shippingAddress.fullName,
+                    phone: order.phone,
+                    address: order.shippingAddress,
+                    shippingMethod: order.shippingMethod,
+                    paymentMethod: order.paymentMethod,
+                    items: order.items.map((item) => ({
+                      name: item.name,
+                      size: item.size,
+                      qty: item.qty,
+                    })),
+                    adminLink: `${window.location.origin}${withBasePath(
+                      `/admin/ordini?numero=${order.number}`
+                    )}`,
+                  })
                 )}
                 className={styles.copyBtn}
                 style={{ alignSelf: "flex-start" }}

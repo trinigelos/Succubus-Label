@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { LoginForm } from "./LoginForm";
 import styles from "./page.module.css";
 
@@ -13,7 +14,9 @@ export default function AdminLoginPage() {
         <span>SUCCUBUS</span>
         <span>LABEL</span>
       </div>
-      <LoginForm />
+      <Suspense fallback={null}>
+        <LoginForm />
+      </Suspense>
     </div>
   );
 }

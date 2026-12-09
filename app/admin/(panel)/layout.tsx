@@ -1,6 +1,7 @@
 "use client";
 
 import { getOrdersBadgeCount } from "@/lib/data/admin";
+import { basePath } from "@/lib/base-path";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -21,7 +22,8 @@ export default function AdminPanelLayout({
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data: { user } }) => {
       if (!user?.email) {
-        router.replace("/admin/login");
+        const here = window.location.pathname.slice(basePath.length) + window.location.search;
+        router.replace(`/admin/login?next=${encodeURIComponent(here || "/admin")}`);
         return;
       }
       // Real gate: RLS only lets an email in app_admins read its own row.

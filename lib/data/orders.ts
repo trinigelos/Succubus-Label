@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client";
 export type ConfirmationOrder = {
   number: number;
   email: string;
+  phone: string | null;
   shippingAddress: {
     fullName: string;
     line1: string;
@@ -68,6 +69,7 @@ export async function getOrderForConfirmation(
   return {
     number: result.number,
     email: result.email,
+    phone: result.phone,
     shippingAddress: result.shipping_address,
     shippingMethod: result.shipping_method,
     paymentMethod: result.payment_method,

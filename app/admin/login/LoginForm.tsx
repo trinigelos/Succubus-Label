@@ -1,10 +1,13 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
+import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import styles from "./page.module.css";
 
 export function LoginForm() {
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next") || "/admin";
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -29,7 +32,7 @@ export function LoginForm() {
           await supabase.auth.signInWithOtp({
             email: email.trim(),
             options: {
-              emailRedirectTo: `${window.location.origin}${basePath}/auth/callback?next=/admin`,
+              emailRedirectTo: `${window.location.origin}${basePath}/auth/callback?next=${encodeURIComponent(next)}`,
             },
           });
           setSent(true);
