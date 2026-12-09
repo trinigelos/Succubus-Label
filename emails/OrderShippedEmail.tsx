@@ -5,14 +5,16 @@ export function OrderShippedEmail({
   orderNumber,
   token,
   trackingCode,
+  trackingUrl,
   shopUrl,
 }: {
   orderNumber: number;
   token: string;
   trackingCode: string;
+  trackingUrl?: string | null;
   shopUrl: string;
 }) {
-  const orderUrl = `${shopUrl}/ordine/${orderNumber}?t=${token}`;
+  const orderUrl = `${shopUrl}/ordine?numero=${orderNumber}&t=${token}`;
 
   return (
     <EmailLayout previewText={`Il tuo ordine #${orderNumber} è partito.`}>
@@ -23,6 +25,22 @@ export function OrderShippedEmail({
         Ordine <strong>#{orderNumber}</strong>, numero di tracking:{" "}
         <strong>{trackingCode}</strong>.
       </Text>
+      {trackingUrl ? (
+        <Button
+          href={trackingUrl}
+          style={{
+            background: "#f2f0ed",
+            color: "#000000",
+            padding: "14px 24px",
+            fontSize: 13,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            marginTop: 16,
+          }}
+        >
+          Segui la spedizione
+        </Button>
+      ) : null}
       <Button
         href={orderUrl}
         style={{

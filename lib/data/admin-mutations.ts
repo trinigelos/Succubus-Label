@@ -300,7 +300,8 @@ export async function markOrderPaid(orderId: string): Promise<void> {
 
 export async function markOrderShipped(
   orderId: string,
-  trackingCode: string
+  trackingCode: string,
+  trackingUrl?: string
 ): Promise<void> {
   if (!trackingCode.trim()) {
     throw new Error("Il numero di tracking è obbligatorio.");
@@ -308,8 +309,22 @@ export async function markOrderShipped(
   const supabase = createClient();
   const { error } = await supabase
     .from("orders")
-    .update({ status: "shipped", tracking_code: trackingCode.trim() })
+    .update({
+      status: "shipped",
+      tracking_code: trackingCode.trim(),
+      tracking_url: trackingUrl?.trim() || null,
+    })
     .eq("id", orderId)
     .eq("status", "paid");
   if (error) throw new Error(error.message);
+
+  const { error: fnError } = await supabase.functions.invoke(
+    "send-shipped-email",
+    { body: { orderId } }
+  );
+  if (fnError) {
+    throw new Error(
+      "Ordine segnato come spedito, ma l'invio dell'email è fallito."
+    );
+  }
 }

@@ -133,6 +133,7 @@ export type AdminOrder = {
   discreet_packaging: boolean;
   total_cents: number;
   tracking_code: string | null;
+  tracking_url: string | null;
   created_at: string;
   order_items: {
     name_snapshot: string;

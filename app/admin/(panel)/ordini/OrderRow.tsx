@@ -37,6 +37,7 @@ export function OrderRow({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const [tracking, setTracking] = useState("");
+  const [trackingUrl, setTrackingUrl] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,7 +67,7 @@ export function OrderRow({
     setSaving(true);
     setError(null);
     try {
-      await markOrderShipped(order.id, tracking);
+      await markOrderShipped(order.id, tracking, trackingUrl);
       onChanged();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Qualcosa è andato storto.");
@@ -167,6 +168,18 @@ export function OrderRow({
                   value={tracking}
                   onChange={(e) => setTracking(e.target.value)}
                 />
+                <label
+                  htmlFor={`tracking-url-${order.id}`}
+                  className={styles.colLabel}
+                >
+                  Link di tracking (facoltativo, es. Poste Italiane)
+                </label>
+                <input
+                  id={`tracking-url-${order.id}`}
+                  value={trackingUrl}
+                  onChange={(e) => setTrackingUrl(e.target.value)}
+                  placeholder="https://www.poste.it/cerca/..."
+                />
                 <button
                   type="button"
                   className={styles.actionBtn}
@@ -184,6 +197,15 @@ export function OrderRow({
             {order.status === "shipped" ? (
               <p style={{ margin: 0, fontSize: 14 }}>
                 Spedito · tracking {order.tracking_code}
+                {order.tracking_url ? (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <a href={order.tracking_url} target="_blank" rel="noreferrer">
+                      link
+                    </a>
+                  </>
+                ) : null}
               </p>
             ) : null}
 
