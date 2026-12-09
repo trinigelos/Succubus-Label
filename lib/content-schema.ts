@@ -58,7 +58,83 @@ const SECTION_ITEM_FIELDS: ContentListItemField[] = [
   { key: "text", label: "Testo", type: "textarea" },
 ];
 
+const LINK_ITEM_FIELDS: ContentListItemField[] = [
+  { key: "label", label: "Testo mostrato", type: "text" },
+  { key: "url", label: "Link (es. /shop, /shop?categoria=set, https://...)", type: "text" },
+  { key: "tag", label: "Etichetta piccola (facoltativa, es. “Presto”)", type: "text" },
+];
+
 export const CONTENT_PAGES: ContentPageSchema[] = [
+  {
+    slug: "header",
+    title: "Intestazione e menu",
+    sections: [
+      {
+        title: "Barra annuncio",
+        fields: [
+          { key: "header.announcement", label: "Testo della barra in alto", type: "text", default: "Spedizione sempre Express · Day to day in arrivo presto" },
+        ],
+      },
+      {
+        title: "Menu — Succubus Label",
+        fields: [
+          { key: "header.menu_grandi_title", label: "Titolo colonna", type: "text", default: "Succubus Label" },
+          {
+            key: "header.menu_grandi",
+            label: "Voci",
+            type: "list",
+            itemLabel: "Voce",
+            itemFields: LINK_ITEM_FIELDS,
+            defaultItems: [
+              { label: "Lingerie", url: "/shop", tag: "" },
+              { label: "Day to day", url: "/#daytoday", tag: "Presto" },
+              { label: "Outlet", url: "/outlet", tag: "Sale" },
+              { label: "Chi sono", url: "/#chi", tag: "" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Menu — Categorie",
+        fields: [
+          { key: "header.menu_categorie_title", label: "Titolo colonna", type: "text", default: "Categorie" },
+          {
+            key: "header.menu_categorie",
+            label: "Voci",
+            type: "list",
+            itemLabel: "Voce",
+            itemFields: LINK_ITEM_FIELDS,
+            defaultItems: [
+              { label: "Set", url: "/shop?categoria=set" },
+              { label: "Harness", url: "/shop?categoria=harness" },
+              { label: "Body", url: "/shop?categoria=body" },
+              { label: "Reggiseni", url: "/shop?categoria=reggiseni" },
+              { label: "Accessori", url: "/shop?categoria=accessori" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Menu — Aiuto",
+        fields: [
+          { key: "header.menu_aiuto_title", label: "Titolo colonna", type: "text", default: "Aiuto" },
+          {
+            key: "header.menu_aiuto",
+            label: "Voci",
+            type: "list",
+            itemLabel: "Voce",
+            itemFields: LINK_ITEM_FIELDS,
+            defaultItems: [
+              { label: "Guida alle taglie", url: "/guida-taglie" },
+              { label: "Spedizioni e resi", url: "/spedizioni-resi" },
+              { label: "Contatti", url: "/#contatti" },
+              { label: "Instagram", url: "https://www.instagram.com/succubus.label_17.10/" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "home",
     title: "Home",
@@ -67,9 +143,19 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         title: "Copertina",
         fields: [
           { key: "home.hero_claim", label: "Frase sotto il logo", type: "text", default: "The black label of lingerie" },
+          { key: "home.hero_cta_shop", label: "Pulsante “Shop lingerie”", type: "text", default: "Shop lingerie" },
+          { key: "home.hero_cta_daytoday", label: "Pulsante “Day to day”", type: "text", default: "Day to day — presto" },
           { key: "home.hero_image_1", label: "Foto 1", type: "image", default: "/img/casa.jpg" },
           { key: "home.hero_image_2", label: "Foto 2", type: "image", default: "/img/graffiti.jpg" },
           { key: "home.hero_image_3", label: "Foto 3", type: "image", default: "/img/tramonto.jpg" },
+        ],
+      },
+      {
+        title: "Lingerie in evidenza",
+        fields: [
+          { key: "home.lingerie_kicker", label: "Etichetta piccola", type: "text", default: "Collezione" },
+          { key: "home.lingerie_heading", label: "Titolo", type: "text", default: "Lingerie" },
+          { key: "home.lingerie_cta", label: "Link “Tutto”", type: "text", default: "Tutto" },
         ],
       },
       {
@@ -83,8 +169,12 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         title: "Day to day",
         fields: [
           { key: "home.daytoday_visible", label: "Mostra questa sezione", type: "toggle", default: "true" },
+          { key: "home.daytoday_heading_1", label: "Titolo (riga 1)", type: "text", default: "Day to day." },
+          { key: "home.daytoday_heading_2", label: "Titolo (riga 2, in risalto)", type: "text", default: "ONLY BLACK" },
           { key: "home.daytoday_kicker", label: "Etichetta piccola", type: "text", default: "Nuova linea · in arrivo" },
           { key: "home.daytoday_copy", label: "Testo", type: "textarea", default: "Lo stesso nero, fuori casa. Capi per tutti i giorni, pensati per essere portati con la stessa attitudine." },
+          { key: "home.daytoday_email_label", label: "Etichetta del campo email", type: "text", default: "La tua email" },
+          { key: "home.daytoday_email_button", label: "Testo del pulsante", type: "text", default: "Avvisami" },
           { key: "home.daytoday_image_1", label: "Foto 1", type: "image", default: "/img/tee.jpg" },
           { key: "home.daytoday_image_2", label: "Foto 2", type: "image", default: "/img/onlyblack.jpg" },
           { key: "home.daytoday_image_3", label: "Foto 3", type: "image", default: "/img/serious.jpg" },
@@ -94,6 +184,8 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         title: "Chi sono",
         fields: [
           { key: "home.chi_visible", label: "Mostra questa sezione", type: "toggle", default: "true" },
+          { key: "home.chi_heading_1", label: "Titolo (riga 1)", type: "text", default: "Nessuno lo vede." },
+          { key: "home.chi_heading_2", label: "Titolo (riga 2, in risalto)", type: "text", default: "IO SÌ." },
           { key: "home.chi_kicker", label: "Etichetta piccola", type: "text", default: "Chi sono" },
           { key: "home.chi_quote", label: "Citazione", type: "textarea", default: "“Kinda chic — il modo in cui sto creando qualcosa nell'ombra.”" },
           { key: "home.chi_copy", label: "Testo", type: "textarea", default: "La mia storia arriva presto qui: chi sono, come è nata Succubus il 17.10, come scelgo e preparo ogni pezzo." },
@@ -122,6 +214,7 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         fields: [
           { key: "home.instagram_handle", label: "Nome utente mostrato", type: "text", default: "@succubus.label_17.10" },
           { key: "home.instagram_url", label: "Link a Instagram", type: "text", default: "https://www.instagram.com/succubus.label_17.10/" },
+          { key: "home.instagram_cta", label: "Testo del link", type: "text", default: "Seguimi su Instagram →" },
           {
             key: "home.instagram_photos",
             label: "Foto",
@@ -146,8 +239,54 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Footer (in fondo a tutte le pagine)",
     sections: [
       {
+        title: "Marchio",
+        fields: [
+          { key: "footer.brand_claim", label: "Frase sotto il logo", type: "text", default: "Intimates & noir aesthetics" },
+          { key: "footer.copyright", label: "Riga di copyright", type: "text", default: "© 2026 Succubus Label — The black label of lingerie" },
+        ],
+      },
+      {
+        title: "Shop",
+        fields: [
+          { key: "footer.shop_title", label: "Titolo colonna", type: "text", default: "Shop" },
+          {
+            key: "footer.shop_links",
+            label: "Voci",
+            type: "list",
+            itemLabel: "Voce",
+            itemFields: LINK_ITEM_FIELDS,
+            defaultItems: [
+              { label: "Lingerie", url: "/shop" },
+              { label: "Harness", url: "/shop?categoria=harness" },
+              { label: "Day to day", url: "/#daytoday" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Aiuto",
+        fields: [
+          { key: "footer.help_title", label: "Titolo colonna", type: "text", default: "Aiuto" },
+          {
+            key: "footer.help_links",
+            label: "Voci",
+            type: "list",
+            itemLabel: "Voce",
+            itemFields: LINK_ITEM_FIELDS,
+            defaultItems: [
+              { label: "Guida alle taglie", url: "/guida-taglie" },
+              { label: "Spedizioni e resi", url: "/spedizioni-resi" },
+              { label: "Termini", url: "/termini" },
+              { label: "Privacy", url: "/privacy" },
+              { label: "Cookie", url: "/cookie" },
+            ],
+          },
+        ],
+      },
+      {
         title: "Contatti",
         fields: [
+          { key: "footer.contacts_title", label: "Titolo colonna", type: "text", default: "Contatti" },
           {
             key: "footer.contacts",
             label: "Righe di contatto",

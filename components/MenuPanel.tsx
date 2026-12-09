@@ -1,35 +1,10 @@
 "use client";
 
+import { parseContentList, useSiteContent } from "@/lib/data/content";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./MenuPanel.module.css";
-
-const GRANDI = [
-  { href: "/shop", label: "Lingerie" },
-  { href: "/#daytoday", label: "Day to day", tag: "Presto" },
-  { href: "/outlet", label: "Outlet", tag: "Sale" },
-  { href: "/#chi", label: "Chi sono" },
-];
-
-const CATEGORIE = [
-  { href: "/shop?categoria=set", label: "Set" },
-  { href: "/shop?categoria=harness", label: "Harness" },
-  { href: "/shop?categoria=body", label: "Body" },
-  { href: "/shop?categoria=reggiseni", label: "Reggiseni" },
-  { href: "/shop?categoria=accessori", label: "Accessori" },
-];
-
-const AIUTO = [
-  { href: "/guida-taglie", label: "Guida alle taglie" },
-  { href: "/spedizioni-resi", label: "Spedizioni e resi" },
-  { href: "/#contatti", label: "Contatti" },
-  {
-    href: "https://www.instagram.com/succubus.label_17.10/",
-    label: "Instagram",
-    external: true,
-  },
-];
 
 export function MenuPanel({
   open,
@@ -41,6 +16,10 @@ export function MenuPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const firstOpen = useRef(open);
+  const content = useSiteContent();
+  const grandi = parseContentList(content["header.menu_grandi"], []);
+  const categorie = parseContentList(content["header.menu_categorie"], []);
+  const aiuto = parseContentList(content["header.menu_aiuto"], []);
 
   useEffect(() => {
     if (firstOpen.current) {
@@ -102,29 +81,29 @@ export function MenuPanel({
       >
         <nav className={styles.columns}>
           <div className={styles.column}>
-            <span className={styles.columnTitle}>Succubus Label</span>
-            {GRANDI.map((item) => (
-              <Link key={item.href} href={item.href} className={styles.bigLink}>
+            <span className={styles.columnTitle}>{content["header.menu_grandi_title"]}</span>
+            {grandi.map((item, i) => (
+              <Link key={i} href={item.url ?? "#"} className={styles.bigLink}>
                 {item.label}
                 {item.tag ? <span className={styles.tag}>{item.tag}</span> : null}
               </Link>
             ))}
           </div>
           <div className={styles.column}>
-            <span className={styles.columnTitle}>Categorie</span>
-            {CATEGORIE.map((item) => (
-              <Link key={item.href} href={item.href} className={styles.link}>
+            <span className={styles.columnTitle}>{content["header.menu_categorie_title"]}</span>
+            {categorie.map((item, i) => (
+              <Link key={i} href={item.url ?? "#"} className={styles.link}>
                 {item.label}
               </Link>
             ))}
           </div>
           <div className={styles.column}>
-            <span className={styles.columnTitle}>Aiuto</span>
-            {AIUTO.map((item) =>
-              item.external ? (
+            <span className={styles.columnTitle}>{content["header.menu_aiuto_title"]}</span>
+            {aiuto.map((item, i) =>
+              item.url?.startsWith("http") ? (
                 <a
-                  key={item.href}
-                  href={item.href}
+                  key={i}
+                  href={item.url}
                   target="_blank"
                   rel="noreferrer"
                   className={styles.link}
@@ -132,7 +111,7 @@ export function MenuPanel({
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.href} href={item.href} className={styles.link}>
+                <Link key={i} href={item.url ?? "#"} className={styles.link}>
                   {item.label}
                 </Link>
               )

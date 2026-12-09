@@ -14,26 +14,26 @@ export function Footer() {
           <div className={`${styles.col} ${styles.brandCol}`}>
             <span className={styles.logoMain}>SUCCUBUS</span>
             <span className={styles.logoSub}>LABEL</span>
-            <span className={styles.claim}>Intimates &amp; noir aesthetics</span>
+            <span className={styles.claim}>{content["footer.brand_claim"]}</span>
           </div>
           <div className={styles.col}>
-            <span className={styles.colTitle}>Shop</span>
-            <Link href="/shop">Lingerie</Link>
-            <Link href="/shop?categoria=harness">Harness</Link>
-            {content["home.daytoday_visible"] !== "false" ? (
-              <Link href="/#daytoday">Day to day</Link>
-            ) : null}
+            <span className={styles.colTitle}>{content["footer.shop_title"]}</span>
+            {parseContentList(content["footer.shop_links"], []).map((item, i) => (
+              <Link key={i} href={item.url ?? "#"}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <div className={styles.col}>
-            <span className={styles.colTitle}>Aiuto</span>
-            <Link href="/guida-taglie">Guida alle taglie</Link>
-            <Link href="/spedizioni-resi">Spedizioni e resi</Link>
-            <Link href="/termini">Termini</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/cookie">Cookie</Link>
+            <span className={styles.colTitle}>{content["footer.help_title"]}</span>
+            {parseContentList(content["footer.help_links"], []).map((item, i) => (
+              <Link key={i} href={item.url ?? "#"}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <div className={styles.col}>
-            <span className={styles.colTitle}>Contatti</span>
+            <span className={styles.colTitle}>{content["footer.contacts_title"]}</span>
             {parseContentList(content["footer.contacts"], []).map((item, i) =>
               item.url ? (
                 <a key={i} href={item.url}>
@@ -45,9 +45,7 @@ export function Footer() {
             )}
           </div>
         </div>
-        <p className={styles.legal}>
-          © 2026 Succubus Label — The black label of lingerie
-        </p>
+        <p className={styles.legal}>{content["footer.copyright"]}</p>
         <p className={styles.legalLine}>{content["footer.legal_line"]}</p>
       </div>
     </footer>

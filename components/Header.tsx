@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteContent } from "@/lib/data/content";
 import Link from "next/link";
 import { useState } from "react";
 import { CartTrigger } from "./CartTrigger";
@@ -8,12 +9,11 @@ import { MenuPanel } from "./MenuPanel";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const content = useSiteContent();
 
   return (
     <>
-      <div className={styles.announcement}>
-        Spedizione sempre Express · Day to day in arrivo presto
-      </div>
+      <div className={styles.announcement}>{content["header.announcement"]}</div>
       <header className={styles.header}>
         <div className={styles.nav}>
           <button

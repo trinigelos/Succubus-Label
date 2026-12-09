@@ -55,11 +55,11 @@ export default function Home() {
         </div>
         <div className={styles.heroActions}>
           <Link href="/shop" className={styles.btnPrimary}>
-            Shop lingerie
+            {content["home.hero_cta_shop"]}
           </Link>
           {content["home.daytoday_visible"] !== "false" ? (
             <Link href="/#daytoday" className={styles.btnSecondary}>
-              Day to day — presto
+              {content["home.hero_cta_daytoday"]}
             </Link>
           ) : null}
         </div>
@@ -79,11 +79,11 @@ export default function Home() {
         <section id="lingerie" className={styles.section}>
           <div className={styles.sectionHeading}>
             <div className={styles.sectionKicker}>
-              <span>Collezione</span>
-              <h2>Lingerie</h2>
+              <span>{content["home.lingerie_kicker"]}</span>
+              <h2>{content["home.lingerie_heading"]}</h2>
             </div>
             <div className={styles.sectionCta}>
-              <Link href="/shop">Tutto</Link>
+              <Link href="/shop">{content["home.lingerie_cta"]}</Link>
             </div>
           </div>
           <div className={styles.featuredGrid}>
@@ -100,14 +100,14 @@ export default function Home() {
             <div className={styles.daytodayText}>
               <span className={styles.daytodayKicker}>{content["home.daytoday_kicker"]}</span>
               <h2 className={styles.daytodayHeading}>
-                <span>Day to day.</span>
-                <span className={styles.daytodayImpact}>ONLY BLACK</span>
+                <span>{content["home.daytoday_heading_1"]}</span>
+                <span className={styles.daytodayImpact}>{content["home.daytoday_heading_2"]}</span>
               </h2>
               <p className={styles.daytodayCopy}>{content["home.daytoday_copy"]}</p>
               <WaitlistForm
                 list="day-to-day"
-                label="La tua email"
-                buttonLabel="Avvisami"
+                label={content["home.daytoday_email_label"]}
+                buttonLabel={content["home.daytoday_email_button"]}
                 className={styles.daytodayForm}
               />
             </div>
@@ -148,8 +148,8 @@ export default function Home() {
             <div className={styles.chiText}>
               <span className={styles.chiKicker}>{content["home.chi_kicker"]}</span>
               <h2 className={styles.chiHeading}>
-                <span>Nessuno lo vede.</span>
-                <span className={styles.chiImpact}>IO SÌ.</span>
+                <span>{content["home.chi_heading_1"]}</span>
+                <span className={styles.chiImpact}>{content["home.chi_heading_2"]}</span>
               </h2>
               <p className={styles.chiQuote}>{content["home.chi_quote"]}</p>
               <p className={styles.chiCopy}>{content["home.chi_copy"]}</p>
@@ -177,7 +177,7 @@ export default function Home() {
         <div className={styles.instagramInner}>
           <div className={styles.instagramHeading}>
             <h2>{content["home.instagram_handle"]}</h2>
-            <a href={content["home.instagram_url"]}>Seguimi su Instagram →</a>
+            <a href={content["home.instagram_url"]}>{content["home.instagram_cta"]}</a>
           </div>
           <div className={styles.instagramGrid}>
             {parseContentList(content["home.instagram_photos"], []).map((item, i) => (
