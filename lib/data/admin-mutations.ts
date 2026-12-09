@@ -205,7 +205,7 @@ export async function replaceVariants(
   const bySize = new Map((existing ?? []).map((v) => [v.size, v.id]));
 
   const upserts = variants.map((v) => ({
-    id: bySize.get(v.size),
+    id: bySize.get(v.size) ?? crypto.randomUUID(),
     product_id: productId,
     size: v.size,
     stock: v.stock,
