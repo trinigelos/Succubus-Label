@@ -12,11 +12,25 @@ export function getContentDefaults(): Record<string, string> {
   for (const page of CONTENT_PAGES) {
     for (const section of page.sections) {
       for (const field of section.fields) {
-        map[field.key] = field.default;
+        map[field.key] = field.type === "list" ? JSON.stringify(field.defaultItems) : field.default;
       }
     }
   }
   return map;
+}
+
+/** Parses a "list" field's stored JSON, falling back if it's missing or corrupted. */
+export function parseContentList(
+  value: string | undefined,
+  fallback: Record<string, string>[]
+): Record<string, string>[] {
+  if (!value) return fallback;
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 export async function getSiteContent(): Promise<Record<string, string>> {

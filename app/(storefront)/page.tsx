@@ -3,22 +3,12 @@
 import { ProductTile } from "@/components/shop/ProductTile";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { getFeaturedProducts } from "@/lib/data/products";
-import { resolveContentImage, useSiteContent } from "@/lib/data/content";
-import { withBasePath } from "@/lib/base-path";
+import { parseContentList, resolveContentImage, useSiteContent } from "@/lib/data/content";
 import type { Product } from "@/lib/types";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./page.module.css";
-
-const INSTAGRAM_PHOTOS = [
-  { file: "choice.jpg", alt: "Post: Black is a choice" },
-  { file: "viola.jpg", alt: "Post: shooting in una stanza viola" },
-  { file: "nessuno.jpg", alt: "Post: Nessuno lo vede, io sì" },
-  { file: "tramonto.jpg", alt: "Post: reggiseno al tramonto" },
-  { file: "graffiti.jpg", alt: "Post: set con collare, luce viola" },
-  { file: "tee.jpg", alt: "Post: Ma vai da lui vestita così?" },
-];
 
 export default function Home() {
   const [featured, setFeatured] = useState<Product[]>([]);
@@ -161,36 +151,18 @@ export default function Home() {
       </section>
 
       <section className={styles.details}>
-        <div className={styles.detailCard}>
-          <Image
-            src={resolveContentImage(content["home.detail1_image"])}
-            alt="Gatto nero accanto al cartellino Succubus"
-            width={400}
-            height={400}
-          />
-          <span className={styles.detailTitle}>{content["home.detail1_title"]}</span>
-          <span className={styles.detailCopy}>{content["home.detail1_copy"]}</span>
-        </div>
-        <div className={styles.detailCard}>
-          <Image
-            src={resolveContentImage(content["home.detail2_image"])}
-            alt="Polsino in pelle nera"
-            width={400}
-            height={400}
-          />
-          <span className={styles.detailTitle}>{content["home.detail2_title"]}</span>
-          <span className={styles.detailCopy}>{content["home.detail2_copy"]}</span>
-        </div>
-        <div className={styles.detailCard}>
-          <Image
-            src={resolveContentImage(content["home.detail3_image"])}
-            alt="Ombra di una mano con ciliegie su un muro arancione"
-            width={400}
-            height={400}
-          />
-          <span className={styles.detailTitle}>{content["home.detail3_title"]}</span>
-          <span className={styles.detailCopy}>{content["home.detail3_copy"]}</span>
-        </div>
+        {parseContentList(content["home.details"], []).map((item, i) => (
+          <div className={styles.detailCard} key={i}>
+            <Image
+              src={resolveContentImage(item.image ?? "")}
+              alt={item.title ?? ""}
+              width={400}
+              height={400}
+            />
+            <span className={styles.detailTitle}>{item.title}</span>
+            <span className={styles.detailCopy}>{item.copy}</span>
+          </div>
+        ))}
       </section>
 
       <section className={styles.instagram}>
@@ -200,11 +172,11 @@ export default function Home() {
             <a href={content["home.instagram_url"]}>Seguimi su Instagram →</a>
           </div>
           <div className={styles.instagramGrid}>
-            {INSTAGRAM_PHOTOS.map((photo) => (
+            {parseContentList(content["home.instagram_photos"], []).map((item, i) => (
               <Image
-                key={photo.file}
-                src={withBasePath(`/img/${photo.file}`)}
-                alt={photo.alt}
+                key={i}
+                src={resolveContentImage(item.image ?? "")}
+                alt="Foto Instagram"
                 width={340}
                 height={425}
               />

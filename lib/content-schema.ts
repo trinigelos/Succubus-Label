@@ -1,7 +1,8 @@
 // Registry of every piece of text/photo on the public pages that the
 // admin panel lets you edit (app/admin/(panel)/contenuti). Each field's
-// `default` is exactly what's hardcoded in the page today, so a brand-new
-// site (nothing edited yet) looks identical to before this existed.
+// `default` (or `defaultItems`, for a repeatable "list" field) is exactly
+// what's hardcoded in the page today, so a brand-new site (nothing edited
+// yet) looks identical to before this existed.
 //
 // Brand wordmarks ("SUCCUBUS", "Black is / A CHOICE"...) and a couple of
 // sections with inline links are left out on purpose — see CAMBIOS
@@ -16,9 +17,28 @@ export interface ContentField {
   default: string;
 }
 
+/** A sub-field inside one item of a repeatable "list" field. */
+export interface ContentListItemField {
+  key: string;
+  label: string;
+  type: ContentFieldType;
+}
+
+/** A repeatable group of blocks (cards, photos, sections…) the admin can add to or remove from. */
+export interface ContentListField {
+  key: string;
+  label: string;
+  type: "list";
+  itemLabel: string;
+  itemFields: ContentListItemField[];
+  defaultItems: Record<string, string>[];
+}
+
+export type ContentFieldOrList = ContentField | ContentListField;
+
 export interface ContentSection {
   title: string;
-  fields: ContentField[];
+  fields: ContentFieldOrList[];
 }
 
 export interface ContentPageSchema {
@@ -26,6 +46,17 @@ export interface ContentPageSchema {
   title: string;
   sections: ContentSection[];
 }
+
+const DETAIL_ITEM_FIELDS: ContentListItemField[] = [
+  { key: "title", label: "Titolo", type: "text" },
+  { key: "copy", label: "Testo", type: "text" },
+  { key: "image", label: "Foto", type: "image" },
+];
+
+const SECTION_ITEM_FIELDS: ContentListItemField[] = [
+  { key: "title", label: "Titolo", type: "text" },
+  { key: "text", label: "Testo", type: "textarea" },
+];
 
 export const CONTENT_PAGES: ContentPageSchema[] = [
   {
@@ -67,27 +98,20 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         ],
       },
       {
-        title: "Dettagli — riquadro 1",
+        title: "Dettagli",
         fields: [
-          { key: "home.detail1_title", label: "Titolo", type: "text", default: "Spedizione sempre Express" },
-          { key: "home.detail1_copy", label: "Testo", type: "text", default: "Ogni ordine parte impacchettato a mano." },
-          { key: "home.detail1_image", label: "Foto", type: "image", default: "/img/gatto.jpg" },
-        ],
-      },
-      {
-        title: "Dettagli — riquadro 2",
-        fields: [
-          { key: "home.detail2_title", label: "Titolo", type: "text", default: "Le ragazze Succubus" },
-          { key: "home.detail2_copy", label: "Testo", type: "text", default: "Le clienti che indossano i pezzi, con il loro permesso." },
-          { key: "home.detail2_image", label: "Foto", type: "image", default: "/img/polsino.jpg" },
-        ],
-      },
-      {
-        title: "Dettagli — riquadro 3",
-        fields: [
-          { key: "home.detail3_title", label: "Titolo", type: "text", default: "Anche su Vinted" },
-          { key: "home.detail3_copy", label: "Testo", type: "text", default: "Per spedizioni convenienti in tutta Europa." },
-          { key: "home.detail3_image", label: "Foto", type: "image", default: "/img/ciliegie.jpg" },
+          {
+            key: "home.details",
+            label: "Riquadri",
+            type: "list",
+            itemLabel: "Riquadro",
+            itemFields: DETAIL_ITEM_FIELDS,
+            defaultItems: [
+              { title: "Spedizione sempre Express", copy: "Ogni ordine parte impacchettato a mano.", image: "/img/gatto.jpg" },
+              { title: "Le ragazze Succubus", copy: "Le clienti che indossano i pezzi, con il loro permesso.", image: "/img/polsino.jpg" },
+              { title: "Anche su Vinted", copy: "Per spedizioni convenienti in tutta Europa.", image: "/img/ciliegie.jpg" },
+            ],
+          },
         ],
       },
       {
@@ -95,6 +119,21 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
         fields: [
           { key: "home.instagram_handle", label: "Nome utente mostrato", type: "text", default: "@succubus.label_17.10" },
           { key: "home.instagram_url", label: "Link a Instagram", type: "text", default: "https://www.instagram.com/succubus.label_17.10/" },
+          {
+            key: "home.instagram_photos",
+            label: "Foto",
+            type: "list",
+            itemLabel: "Foto",
+            itemFields: [{ key: "image", label: "Foto", type: "image" }],
+            defaultItems: [
+              { image: "/img/choice.jpg" },
+              { image: "/img/viola.jpg" },
+              { image: "/img/nessuno.jpg" },
+              { image: "/img/tramonto.jpg" },
+              { image: "/img/graffiti.jpg" },
+              { image: "/img/tee.jpg" },
+            ],
+          },
         ],
       },
     ],
@@ -119,28 +158,24 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Spedizioni e resi",
     sections: [
       {
-        title: "Spedizioni",
+        title: "Sezioni",
         fields: [
-          { key: "spedizioni_resi.shipping_text", label: "Testo", type: "textarea", default: "Ogni ordine parte impacchettato a mano, in un imballo neutro: senza logo né descrizione del contenuto all'esterno. Spediamo sempre in Express, sia in Italia che in Europa. A Reggio Emilia, per alcuni CAP, è disponibile anche la consegna a mano: giorno e luogo si accordano su WhatsApp." },
-          { key: "spedizioni_resi.shipping_note", label: "Nota (es. costi in attesa)", type: "textarea", default: "Corriere, costi esatti e soglia di spedizione gratuita — in attesa dei dati definitivi." },
-        ],
-      },
-      {
-        title: "Imballo discreto",
-        fields: [
-          { key: "spedizioni_resi.packaging_text", label: "Testo", type: "textarea", default: "Al checkout puoi lasciare attiva la casella “Imballo discreto”, selezionata di default: il pacco non riporta il nome del negozio né il contenuto." },
-        ],
-      },
-      {
-        title: "Diritto di recesso",
-        fields: [
-          { key: "spedizioni_resi.recesso_text", label: "Testo", type: "textarea", default: "Hai 14 giorni dalla consegna per restituire il prodotto. Per motivi di igiene, i capi di lingerie possono essere restituiti solo se il sigillo o l'etichetta igienica sono ancora intatti e non rimossi." },
-        ],
-      },
-      {
-        title: "Come restituire un ordine",
-        fields: [
-          { key: "spedizioni_resi.come_restituire_text", label: "Testo", type: "textarea", default: "Procedura e indirizzo di reso — in attesa della politica di resi definitiva." },
+          {
+            key: "spedizioni_resi.sections",
+            label: "Sezioni della pagina",
+            type: "list",
+            itemLabel: "Sezione",
+            itemFields: SECTION_ITEM_FIELDS,
+            defaultItems: [
+              {
+                title: "Spedizioni",
+                text: "Ogni ordine parte impacchettato a mano, in un imballo neutro: senza logo né descrizione del contenuto all'esterno. Spediamo sempre in Express, sia in Italia che in Europa. A Reggio Emilia, per alcuni CAP, è disponibile anche la consegna a mano: giorno e luogo si accordano su WhatsApp.\n\nCorriere, costi esatti e soglia di spedizione gratuita — in attesa dei dati definitivi.",
+              },
+              { title: "Imballo discreto", text: "Al checkout puoi lasciare attiva la casella “Imballo discreto”, selezionata di default: il pacco non riporta il nome del negozio né il contenuto." },
+              { title: "Diritto di recesso", text: "Hai 14 giorni dalla consegna per restituire il prodotto. Per motivi di igiene, i capi di lingerie possono essere restituiti solo se il sigillo o l'etichetta igienica sono ancora intatti e non rimossi." },
+              { title: "Come restituire un ordine", text: "Procedura e indirizzo di reso — in attesa della politica di resi definitiva." },
+            ],
+          },
         ],
       },
     ],
@@ -150,21 +185,20 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Termini e condizioni",
     sections: [
       {
-        title: "Il venditore",
+        title: "Sezioni",
         fields: [
-          { key: "termini.venditore_text", label: "Testo", type: "textarea", default: "Ragione sociale, P.IVA e indirizzo del venditore — in attesa." },
-        ],
-      },
-      {
-        title: "Prezzi e pagamento",
-        fields: [
-          { key: "termini.pagamento_text", label: "Testo", type: "textarea", default: "I prezzi sono indicati in euro e comprendono l'IVA. Confermiamo l'ordine e il pagamento via WhatsApp; l'ordine viene preparato solo dopo la ricezione dell'importo." },
-        ],
-      },
-      {
-        title: "Legge applicabile",
-        fields: [
-          { key: "termini.legge_text", label: "Testo", type: "textarea", default: "Legge applicabile e foro competente — in attesa di validazione legale." },
+          {
+            key: "termini.sections",
+            label: "Sezioni della pagina (oltre a “Spedizione e consegna”, fissa)",
+            type: "list",
+            itemLabel: "Sezione",
+            itemFields: SECTION_ITEM_FIELDS,
+            defaultItems: [
+              { title: "Il venditore", text: "Ragione sociale, P.IVA e indirizzo del venditore — in attesa." },
+              { title: "Prezzi e pagamento", text: "I prezzi sono indicati in euro e comprendono l'IVA. Confermiamo l'ordine e il pagamento via WhatsApp; l'ordine viene preparato solo dopo la ricezione dell'importo." },
+              { title: "Legge applicabile", text: "Legge applicabile e foro competente — in attesa di validazione legale." },
+            ],
+          },
         ],
       },
     ],
@@ -174,27 +208,21 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Privacy",
     sections: [
       {
-        title: "Titolare del trattamento",
+        title: "Sezioni",
         fields: [
-          { key: "privacy.titolare_text", label: "Testo", type: "textarea", default: "Ragione sociale, indirizzo e contatti del titolare — in attesa." },
-        ],
-      },
-      {
-        title: "Dati raccolti",
-        fields: [
-          { key: "privacy.dati_text", label: "Testo", type: "textarea", default: "Dati di contatto e di spedizione forniti al checkout, dati dell'account del pannello amministrativo e dati tecnici di navigazione." },
-        ],
-      },
-      {
-        title: "Finalità e base giuridica",
-        fields: [
-          { key: "privacy.finalita_text", label: "Testo", type: "textarea", default: "Finalità del trattamento (evasione ordini, assistenza, newsletter) e relativa base giuridica — in attesa di validazione legale." },
-        ],
-      },
-      {
-        title: "Diritti dell'interessata",
-        fields: [
-          { key: "privacy.diritti_text", label: "Testo", type: "textarea", default: "Diritti di accesso, rettifica, cancellazione e contatto del DPO — in attesa." },
+          {
+            key: "privacy.sections",
+            label: "Sezioni della pagina",
+            type: "list",
+            itemLabel: "Sezione",
+            itemFields: SECTION_ITEM_FIELDS,
+            defaultItems: [
+              { title: "Titolare del trattamento", text: "Ragione sociale, indirizzo e contatti del titolare — in attesa." },
+              { title: "Dati raccolti", text: "Dati di contatto e di spedizione forniti al checkout, dati dell'account del pannello amministrativo e dati tecnici di navigazione." },
+              { title: "Finalità e base giuridica", text: "Finalità del trattamento (evasione ordini, assistenza, newsletter) e relativa base giuridica — in attesa di validazione legale." },
+              { title: "Diritti dell'interessata", text: "Diritti di accesso, rettifica, cancellazione e contatto del DPO — in attesa." },
+            ],
+          },
         ],
       },
     ],
@@ -204,21 +232,20 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Cookie",
     sections: [
       {
-        title: "Cookie tecnici",
+        title: "Sezioni",
         fields: [
-          { key: "cookie.tecnici_text", label: "Testo", type: "textarea", default: "Usati per far funzionare il sito e il carrello: sempre attivi, non richiedono consenso." },
-        ],
-      },
-      {
-        title: "Cookie di analisi e marketing",
-        fields: [
-          { key: "cookie.analytics_text", label: "Testo", type: "textarea", default: "Vengono caricati solo dopo il tuo consenso esplicito, tramite il banner mostrato alla prima visita. Puoi cambiare scelta in qualsiasi momento." },
-        ],
-      },
-      {
-        title: "Elenco dei cookie",
-        fields: [
-          { key: "cookie.elenco_text", label: "Testo", type: "textarea", default: "Elenco dettagliato di cookie, finalità e durata — in attesa dell'attivazione degli strumenti di analisi." },
+          {
+            key: "cookie.sections",
+            label: "Sezioni della pagina",
+            type: "list",
+            itemLabel: "Sezione",
+            itemFields: SECTION_ITEM_FIELDS,
+            defaultItems: [
+              { title: "Cookie tecnici", text: "Usati per far funzionare il sito e il carrello: sempre attivi, non richiedono consenso." },
+              { title: "Cookie di analisi e marketing", text: "Vengono caricati solo dopo il tuo consenso esplicito, tramite il banner mostrato alla prima visita. Puoi cambiare scelta in qualsiasi momento." },
+              { title: "Elenco dei cookie", text: "Elenco dettagliato di cookie, finalità e durata — in attesa dell'attivazione degli strumenti di analisi." },
+            ],
+          },
         ],
       },
     ],
@@ -228,21 +255,20 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
     title: "Guida alle taglie",
     sections: [
       {
-        title: "Tabella delle misure",
+        title: "Sezioni",
         fields: [
-          { key: "guida_taglie.tabella_text", label: "Testo", type: "textarea", default: "Tabella con le misure in centimetri per ogni taglia — in attesa dei dati definitivi." },
-        ],
-      },
-      {
-        title: "Come misurarsi",
-        fields: [
-          { key: "guida_taglie.misurarsi_text", label: "Testo", type: "textarea", default: "Seno: misura il punto più prominente del seno, con il reggiseno indosso. Vita: misura il punto più stretto, di solito sopra l'ombelico. Fianchi: misura il punto più largo." },
-        ],
-      },
-      {
-        title: "Serve ancora aiuto?",
-        fields: [
-          { key: "guida_taglie.aiuto_text", label: "Testo", type: "textarea", default: "Scrivi a [email] con la tua taglia abituale: ti rispondo io." },
+          {
+            key: "guida_taglie.sections",
+            label: "Sezioni della pagina",
+            type: "list",
+            itemLabel: "Sezione",
+            itemFields: SECTION_ITEM_FIELDS,
+            defaultItems: [
+              { title: "Tabella delle misure", text: "Tabella con le misure in centimetri per ogni taglia — in attesa dei dati definitivi." },
+              { title: "Come misurarsi", text: "Seno: misura il punto più prominente del seno, con il reggiseno indosso. Vita: misura il punto più stretto, di solito sopra l'ombelico. Fianchi: misura il punto più largo." },
+              { title: "Serve ancora aiuto?", text: "Scrivi a [email] con la tua taglia abituale: ti rispondo io." },
+            ],
+          },
         ],
       },
     ],
