@@ -195,8 +195,21 @@ export function ContentEditorContent() {
                   </div>
                 ) : (
                   <div key={field.key} className={styles.field}>
-                    <label htmlFor={field.key}>{field.label}</label>
-                    {field.type === "textarea" ? (
+                    {field.type !== "toggle" ? (
+                      <label htmlFor={field.key}>{field.label}</label>
+                    ) : null}
+                    {field.type === "toggle" ? (
+                      <label className={styles.toggleField}>
+                        <input
+                          type="checkbox"
+                          checked={(values[field.key] ?? field.default) === "true"}
+                          onChange={(e) =>
+                            setField(field.key, e.target.checked ? "true" : "false")
+                          }
+                        />
+                        {field.label}
+                      </label>
+                    ) : field.type === "textarea" ? (
                       <textarea
                         id={field.key}
                         rows={3}

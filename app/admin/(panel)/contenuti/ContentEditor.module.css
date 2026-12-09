@@ -122,6 +122,21 @@
   min-height: 88px;
 }
 
+.toggleField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toggleField input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
 .imageField {
   display: flex;
   align-items: center;

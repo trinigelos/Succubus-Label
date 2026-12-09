@@ -57,19 +57,23 @@ export default function Home() {
           <Link href="/shop" className={styles.btnPrimary}>
             Shop lingerie
           </Link>
-          <Link href="/#daytoday" className={styles.btnSecondary}>
-            Day to day — presto
-          </Link>
+          {content["home.daytoday_visible"] !== "false" ? (
+            <Link href="/#daytoday" className={styles.btnSecondary}>
+              Day to day — presto
+            </Link>
+          ) : null}
         </div>
       </section>
 
-      <section className={styles.manifesto}>
-        <p className={styles.manifestoLines}>
-          <span>Black is</span>
-          <span className={styles.manifestoImpact}>A CHOICE</span>
-        </p>
-        <p className={styles.manifestoText}>{content["home.manifesto_text"]}</p>
-      </section>
+      {content["home.manifesto_visible"] !== "false" ? (
+        <section className={styles.manifesto}>
+          <p className={styles.manifestoLines}>
+            <span>Black is</span>
+            <span className={styles.manifestoImpact}>A CHOICE</span>
+          </p>
+          <p className={styles.manifestoText}>{content["home.manifesto_text"]}</p>
+        </section>
+      ) : null}
 
       {featured.length > 0 ? (
         <section id="lingerie" className={styles.section}>
@@ -90,65 +94,69 @@ export default function Home() {
         </section>
       ) : null}
 
-      <section id="daytoday" className={styles.daytoday}>
-        <div className={styles.daytodayInner}>
-          <div className={styles.daytodayText}>
-            <span className={styles.daytodayKicker}>{content["home.daytoday_kicker"]}</span>
-            <h2 className={styles.daytodayHeading}>
-              <span>Day to day.</span>
-              <span className={styles.daytodayImpact}>ONLY BLACK</span>
-            </h2>
-            <p className={styles.daytodayCopy}>{content["home.daytoday_copy"]}</p>
-            <WaitlistForm
-              list="day-to-day"
-              label="La tua email"
-              buttonLabel="Avvisami"
-              className={styles.daytodayForm}
-            />
+      {content["home.daytoday_visible"] !== "false" ? (
+        <section id="daytoday" className={styles.daytoday}>
+          <div className={styles.daytodayInner}>
+            <div className={styles.daytodayText}>
+              <span className={styles.daytodayKicker}>{content["home.daytoday_kicker"]}</span>
+              <h2 className={styles.daytodayHeading}>
+                <span>Day to day.</span>
+                <span className={styles.daytodayImpact}>ONLY BLACK</span>
+              </h2>
+              <p className={styles.daytodayCopy}>{content["home.daytoday_copy"]}</p>
+              <WaitlistForm
+                list="day-to-day"
+                label="La tua email"
+                buttonLabel="Avvisami"
+                className={styles.daytodayForm}
+              />
+            </div>
+            <div className={styles.daytodayImages}>
+              <Image
+                src={resolveContentImage(content["home.daytoday_image_1"])}
+                alt="Lei con una t-shirt nera oversize Succubus"
+                width={400}
+                height={533}
+              />
+              <Image
+                src={resolveContentImage(content["home.daytoday_image_2"])}
+                alt="Selfie allo specchio, tutta in nero"
+                width={400}
+                height={533}
+              />
+              <Image
+                src={resolveContentImage(content["home.daytoday_image_3"])}
+                alt="Selfie allo specchio con abito nero corto"
+                width={400}
+                height={533}
+              />
+            </div>
           </div>
-          <div className={styles.daytodayImages}>
-            <Image
-              src={resolveContentImage(content["home.daytoday_image_1"])}
-              alt="Lei con una t-shirt nera oversize Succubus"
-              width={400}
-              height={533}
-            />
-            <Image
-              src={resolveContentImage(content["home.daytoday_image_2"])}
-              alt="Selfie allo specchio, tutta in nero"
-              width={400}
-              height={533}
-            />
-            <Image
-              src={resolveContentImage(content["home.daytoday_image_3"])}
-              alt="Selfie allo specchio con abito nero corto"
-              width={400}
-              height={533}
-            />
-          </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      <section id="chi" className={styles.chi}>
-        <div className={styles.chiInner}>
-          <Image
-            src={resolveContentImage(content["home.chi_image"])}
-            alt="Di spalle, maglione nero e candele accese"
-            width={520}
-            height={650}
-            className={styles.chiImage}
-          />
-          <div className={styles.chiText}>
-            <span className={styles.chiKicker}>{content["home.chi_kicker"]}</span>
-            <h2 className={styles.chiHeading}>
-              <span>Nessuno lo vede.</span>
-              <span className={styles.chiImpact}>IO SÌ.</span>
-            </h2>
-            <p className={styles.chiQuote}>{content["home.chi_quote"]}</p>
-            <p className={styles.chiCopy}>{content["home.chi_copy"]}</p>
+      {content["home.chi_visible"] !== "false" ? (
+        <section id="chi" className={styles.chi}>
+          <div className={styles.chiInner}>
+            <Image
+              src={resolveContentImage(content["home.chi_image"])}
+              alt="Di spalle, maglione nero e candele accese"
+              width={520}
+              height={650}
+              className={styles.chiImage}
+            />
+            <div className={styles.chiText}>
+              <span className={styles.chiKicker}>{content["home.chi_kicker"]}</span>
+              <h2 className={styles.chiHeading}>
+                <span>Nessuno lo vede.</span>
+                <span className={styles.chiImpact}>IO SÌ.</span>
+              </h2>
+              <p className={styles.chiQuote}>{content["home.chi_quote"]}</p>
+              <p className={styles.chiCopy}>{content["home.chi_copy"]}</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className={styles.details}>
         {parseContentList(content["home.details"], []).map((item, i) => (

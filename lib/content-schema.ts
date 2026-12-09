@@ -8,7 +8,7 @@
 // sections with inline links are left out on purpose — see CAMBIOS
 // follow-up notes in the admin page itself.
 
-export type ContentFieldType = "text" | "textarea" | "image";
+export type ContentFieldType = "text" | "textarea" | "image" | "toggle";
 
 export interface ContentField {
   key: string;
@@ -75,12 +75,14 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
       {
         title: "Manifesto",
         fields: [
+          { key: "home.manifesto_visible", label: "Mostra questa sezione", type: "toggle", default: "true" },
           { key: "home.manifesto_text", label: "Testo", type: "textarea", default: "Intimates & noir aesthetics. Ogni pezzo è nero, sempre — e lo indosso prima io." },
         ],
       },
       {
         title: "Day to day",
         fields: [
+          { key: "home.daytoday_visible", label: "Mostra questa sezione", type: "toggle", default: "true" },
           { key: "home.daytoday_kicker", label: "Etichetta piccola", type: "text", default: "Nuova linea · in arrivo" },
           { key: "home.daytoday_copy", label: "Testo", type: "textarea", default: "Lo stesso nero, fuori casa. Capi per tutti i giorni, pensati per essere portati con la stessa attitudine." },
           { key: "home.daytoday_image_1", label: "Foto 1", type: "image", default: "/img/tee.jpg" },
@@ -91,6 +93,7 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
       {
         title: "Chi sono",
         fields: [
+          { key: "home.chi_visible", label: "Mostra questa sezione", type: "toggle", default: "true" },
           { key: "home.chi_kicker", label: "Etichetta piccola", type: "text", default: "Chi sono" },
           { key: "home.chi_quote", label: "Citazione", type: "textarea", default: "“Kinda chic — il modo in cui sto creando qualcosa nell'ombra.”" },
           { key: "home.chi_copy", label: "Testo", type: "textarea", default: "La mia storia arriva presto qui: chi sono, come è nata Succubus il 17.10, come scelgo e preparo ogni pezzo." },
@@ -145,9 +148,21 @@ export const CONTENT_PAGES: ContentPageSchema[] = [
       {
         title: "Contatti",
         fields: [
-          { key: "footer.contact_email", label: "Email di contatto", type: "text", default: "[email]" },
-          { key: "footer.vinted_label", label: "Vinted (testo mostrato)", type: "text", default: "[Vinted]" },
-          { key: "footer.instagram_url", label: "Link a Instagram", type: "text", default: "https://www.instagram.com/succubus.label_17.10/" },
+          {
+            key: "footer.contacts",
+            label: "Righe di contatto",
+            type: "list",
+            itemLabel: "Contatto",
+            itemFields: [
+              { key: "text", label: "Testo mostrato", type: "text" },
+              { key: "url", label: "Link (facoltativo, lascia vuoto per solo testo)", type: "text" },
+            ],
+            defaultItems: [
+              { text: "[email]", url: "" },
+              { text: "Instagram", url: "https://www.instagram.com/succubus.label_17.10/" },
+              { text: "[Vinted]", url: "" },
+            ],
+          },
           { key: "footer.legal_line", label: "Riga dati legali (ragione sociale · P.IVA · indirizzo)", type: "text", default: "[Ragione sociale] · P.IVA [in attesa] · [indirizzo]" },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteContent } from "@/lib/data/content";
+import { parseContentList, useSiteContent } from "@/lib/data/content";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
@@ -20,7 +20,9 @@ export function Footer() {
             <span className={styles.colTitle}>Shop</span>
             <Link href="/shop">Lingerie</Link>
             <Link href="/shop?categoria=harness">Harness</Link>
-            <Link href="/#daytoday">Day to day</Link>
+            {content["home.daytoday_visible"] !== "false" ? (
+              <Link href="/#daytoday">Day to day</Link>
+            ) : null}
           </div>
           <div className={styles.col}>
             <span className={styles.colTitle}>Aiuto</span>
@@ -32,9 +34,15 @@ export function Footer() {
           </div>
           <div className={styles.col}>
             <span className={styles.colTitle}>Contatti</span>
-            <span>{content["footer.contact_email"]}</span>
-            <a href={content["footer.instagram_url"]}>Instagram</a>
-            <span>{content["footer.vinted_label"]}</span>
+            {parseContentList(content["footer.contacts"], []).map((item, i) =>
+              item.url ? (
+                <a key={i} href={item.url}>
+                  {item.text}
+                </a>
+              ) : (
+                <span key={i}>{item.text}</span>
+              )
+            )}
           </div>
         </div>
         <p className={styles.legal}>
